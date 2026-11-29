@@ -20,7 +20,7 @@ Two behaviors found by testing, not assumed:
 - Presidio rejects structurally invalid SSNs (`123-45-6789` is not detected), so evaluation data must use valid-format numbers.
 - Presidio's built-in card recognizer left about a quarter of the (Luhn-valid) card numbers in the text. This repo adds a Luhn-checked 12-19 digit recognizer for them.
 
-**Measured** with `eval/redaction_eval.py` (300 synthetic contract-style documents, 1,454 labeled PII spans, fixed seed, exact gold labels), same data for both rows:
+**Measured** with `eval/redaction_eval.py` (300 synthetic contract-style documents, 1,420 labeled PII spans, fixed seed, exact gold labels), same data for both rows:
 
 | Configuration | Overall recall | Card recall | Card precision | False positives |
 |---|---|---|---|---|
