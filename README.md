@@ -80,6 +80,24 @@ Or `docker build -t contract-agent .` and run it with a volume on `/data`. Setti
 | `DELETE /v1/sessions/{id}`, `DELETE /v1/data` | forget a conversation, or everything stored for the key |
 | `GET /metrics` | Prometheus (admin key) |
 
+## Use it from Claude
+
+The retrieval layer is also an MCP server with three read-only tools: `list_contracts`, `search_contract` and `redact_text`. Add it to an MCP client such as Claude Code:
+
+```json
+{
+  "mcpServers": {
+    "knowledge-gateway": {
+      "command": "/path/to/knowledge-gateway/.venv/bin/python",
+      "args": ["-m", "gateway.mcp_server"],
+      "env": { "PYTHONPATH": "/path/to/knowledge-gateway/src" }
+    }
+  }
+}
+```
+
+I ran it from Claude Code, and Claude called all three tools on the real contracts. Details and limits are in [docs/GATEWAY.md](docs/GATEWAY.md#mcp-server-and-tracing-srcgatewaymcp_serverpy-servicepy-tracingpy).
+
 ## Tests and evals
 
 `python -m pytest -q` runs 291 tests with no network and no API keys: the agent loop against a scripted model, the security properties (no raw personal data in anything sent to a model, a made-up quote is rejected, a key over budget is stopped), the stores and the API. I checked that the main ones fail when the code is broken on purpose.

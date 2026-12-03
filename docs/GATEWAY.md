@@ -133,7 +133,7 @@ To use it from an MCP client that launches stdio servers, point it at that comma
 }
 ```
 
-The stdio test launches it the same way, but I have not tried it in Claude Desktop or Claude Code themselves. It only searches the CUAD contracts, has no access control, and keeps one process-wide cache.
+The stdio test launches it the same way. On 2026-12-03 I also ran it from Claude Code (`claude -p --mcp-config <file>` with the config above, plus `"KG_CUAD_PATH"` in `env` when the data file is not in `data/raw/`). Claude called all three tools: `list_contracts("Affiliate")` matched 10 of 510 titles, `search_contract` returned the termination clause of the Chase affiliate agreement, and `redact_text` turned "Contact Jane Doe at jane.doe@example.com" into "Contact <PERSON_1> at <EMAIL_ADDRESS_1>". One thing I hit: the server takes about 9 seconds to start (model imports), and in `-p` mode Claude Code builds its tool list before that, so the tools only show up once it searches for them again. A faster start would fix that. I have not tried Claude Desktop. The server only searches the CUAD contracts, has no access control, and keeps one process-wide cache.
 
 ## Planned
 
